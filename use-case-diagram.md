@@ -1,6 +1,6 @@
-# Diagram Use Case - Aplikasi Manajemen Stok Gudang
+# Use Case Diagram - Aplikasi Manajemen Stok Gudang
 
-Dokumen ini berisi kode Mermaid untuk **Use Case Diagram** Aplikasi Manajemen Stok Gudang berbasis 3 aktor (Admin, Staf Gudang, Manajer Gudang). Kode ini dapat langsung di-render di file Markdown GitHub (`README.md`), Draw.io, atau Notion.
+**Use Case Diagram** Aplikasi Manajemen Stok Gudang berbasis 3 aktor (Admin, Staf Gudang, Manajer Gudang).
 
 ---
 
@@ -76,7 +76,3 @@ graph LR
 ---
 
 ## 🛠️ Cara Penggunaan di GitHub
-
-1. Copy seluruh blok kode di atas (termasuk tag ` ```mermaid ` dan ` ``` `).
-2. Paste ke dalam file Markdown Anda (misalnya `README.md`).
-3. Simpan/Commit file. GitHub akan otomatis menampilkan diagram ini secara visual.
