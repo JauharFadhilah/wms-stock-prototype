@@ -1,7 +1,7 @@
 # Rancangan Sistem & Panduan Demo UAS Praktikum PBO
 
 **Judul Aplikasi:** Sistem Manajemen Stok (Gudang, Pembelian/Kulaan, dan Stok Opname)  
-**Teknologi:** Python 3, PyQt5 (Qt Designer `.ui`), MySQL (`db_manajemen_stok`)  
+**Teknologi:** Python 3.11, PyQt5 (Qt Designer `.ui`), MySQL (`db_manajemen_stok`)  
 **Struktur Proyek:**
 - `ui/` — Antarmuka Qt Designer (`login.ui`, `main_window.ui`)
 - `model/` — Koneksi database dan kelas data OOP (Enkapsulasi & Pewarisan)
