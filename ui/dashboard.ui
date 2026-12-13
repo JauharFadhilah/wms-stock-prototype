@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DashboardWidget</class>
+ <widget class="QWidget" name="page_dashboard">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1030</width>
+    <height>780</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dashboard Ringkasan Stok</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#page_dashboard, QWidget#page_kategori, QWidget#page_barang, QWidget#page_pembelian, QWidget#page_opname {
+    background-color: #f1f5f9;
+    font-family: "Segoe UI", sans-serif;
+}
+#sidebar_frame {
+    background-color: #0f172a;
+    min-width: 230px;
+    max-width: 230px;
+}
+#lbl_brand {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+}
+#lbl_brand_sub {
+    color: #94a3b8;
+    font-size: 11px;
+}
+#lbl_admin_info {
+    color: #e2e8f0;
+    background-color: #1e293b;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+}
+QPushButton.nav_btn {
+    background-color: transparent;
+    color: #cbd5e1;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+}
+QPushButton.nav_btn:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+QPushButton.nav_btn:checked {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: bold;
+}
+QPushButton#btn_logout {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+QPushButton#btn_logout:hover {
+    background-color: #b91c1c;
+}
+QGroupBox {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-top: 10px;
+    padding-top: 14px;
+    font-weight: bold;
+    color: #1e293b;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 6px;
+}
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 13px;
+    color: #0f172a;
+}
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateEdit:focus {
+    border: 1.5px solid #2563eb;
+}
+QTableWidget {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    gridline-color: #e2e8f0;
+    font-size: 12px;
+    selection-background-color: #dbeafe;
+    selection-color: #0f172a;
+}
+QHeaderView::section {
+    background-color: #1e293b;
+    color: #ffffff;
+    padding: 6px;
+    border: none;
+    font-weight: bold;
+    font-size: 12px;
+}
+QPushButton.btn_primary {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-weight: bold;
+}
+QPushButton.btn_primary:hover {
+    background-color: #1d4ed8;
+}
+QPushButton.btn_warning {
+    background-color: #d97706;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-weight: bold;
+}
+QPushButton.btn_warning:hover {
+    background-color: #b45309;
+}
+QPushButton.btn_danger {
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-weight: bold;
+}
+QPushButton.btn_danger:hover {
+    background-color: #b91c1c;
+}
+QPushButton.btn_secondary {
+    background-color: #64748b;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-weight: bold;
+}
+QPushButton.btn_secondary:hover {
+    background-color: #475569;
+}
+QPushButton.btn_success {
+    background-color: #059669;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    font-weight: bold;
+}
+QPushButton.btn_success:hover {
+    background-color: #047857;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout_dashboard">
+   <property name="spacing">
+    <number>14</number>
+   </property>
+   <property name="leftMargin">
+    <number>20</number>
+   </property>
+   <property name="topMargin">
+    <number>20</number>
+   </property>
+   <property name="rightMargin">
+    <number>20</number>
+   </property>
+   <property name="bottomMargin">
+    <number>20</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_dash_header">
+     <item>
+      <widget class="QLabel" name="lbl_dash_title">
+       <property name="styleSheet">
+        <string notr="true">font-size: 20px; font-weight: bold; color: #0f172a;</string>
+       </property>
+       <property name="text">
+        <string>Dashboard Ringkasan Stok</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_dash">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_refresh_dashboard">
+       <property name="text">
+        <string>Refresh Data</string>
+       </property>
+       <property name="class" stdset="0">
+        <string>btn_secondary</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_cards">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QFrame" name="card_kategori">
+       <property name="styleSheet">
+        <string notr="true">background-color: #ffffff; border: 1px solid #cbd5e1; border-left: 5px solid #0ea5e9; border-radius: 8px; padding: 12px;</string>
+       </property>
+       <layout class="QVBoxLayout" name="vl_c1">
+        <item>
+         <widget class="QLabel" name="lbl_c1_title">
+          <property name="styleSheet">
+           <string notr="true">border: none; color: #64748b; font-size: 12px;</string>
+          </property>
+          <property name="text">
+           <string>Total Kategori</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_total_kategori">
+          <property name="styleSheet">
+           <string notr="true">border: none; color: #0f172a; font-size: 24px; font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="card_barang">
+       <property name="styleSheet">
+        <string notr="true">background-color: #ffffff; border: 1px solid #cbd5e1; border-left: 5px solid #2563eb; border-radius: 8px; padding: 12px;</string>
+       </property>
+       <layout class="QVBoxLayout" name="vl_c2">
+        <item>
+         <widget class="QLabel" name="lbl_c2_title">
+          <property name="styleSheet">
+           <string notr="true">border: none; color: #64748b; font-size: 12px;</string>
+          </property>
+          <property name="text">
+           <string>Total Jenis Barang</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_total_barang">
+          <property name="styleSheet">
+           <string notr="true">border: none; color: #0f172a; font-size: 24px; font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="card_pembelian">
+       <property name="styleSheet">
+        <string notr="true">background-color: #ffffff; border: 1px solid #cbd5e1; border-left: 5px solid #059669; border-radius: 8px; padding: 12px;</string>
+       </property>
+       <layout class="QVBoxLayout" name="vl_c3">
+        <item>
+         <widget class="QLabel" name="lbl_c3_title">
+          <property name="styleSheet">
+           <string notr="true">border: none; color: #64748b; font-size: 12px;</string>
+          </property>
+          <property name="text">
+           <string>Transaksi Pembelian</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_total_pembelian_count">
+          <property name="styleSheet">
+           <string notr="true">border: none; color: #0f172a; font-size: 24px; font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="card_opname">
+       <property name="styleSheet">
+        <string notr="true">background-color: #ffffff; border: 1px solid #cbd5e1; border-left: 5px solid #d97706; border-radius: 8px; padding: 12px;</string>
+       </property>
+       <layout class="QVBoxLayout" name="vl_c4">
+        <item>
+         <widget class="QLabel" name="lbl_c4_title">
+          <property name="styleSheet">
+           <string notr="true">border: none; color: #64748b; font-size: 12px;</string>
+          </property>
+          <property name="text">
+           <string>Riwayat Stok Opname</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_total_opname">
+          <property name="styleSheet">
+           <string notr="true">border: none; color: #0f172a; font-size: 24px; font-weight: bold;</string>
+          </property>
+          <property name="text">
+           <string>0</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="group_stok_menipis">
+     <property name="title">
+      <string>Peringatan Barang Stok Menipis / Habis (Stok &lt;= 10)</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_menipis">
+      <item>
+       <widget class="QTableWidget" name="tbl_stok_menipis">
+        <property name="editTriggers">
+         <set>QAbstractItemView::NoEditTriggers</set>
+        </property>
+        <property name="selectionBehavior">
+         <enum>QAbstractItemView::SelectRows</enum>
+        </property>
+        <column>
+         <property name="text">
+          <string>ID</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Nama Barang</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Kategori</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Satuan</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Stok</string>
+         </property>
+        </column>
+        <column>
+         <property name="text">
+          <string>Status</string>
+         </property>
+        </column>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources />
+ <connections />
+</ui>
