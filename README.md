@@ -13,7 +13,7 @@
 ## 1. Diagram Kelas (Class Diagram)
 
 > [!IMPORTANT]
-> Diagram kelas ini merupakan penyempurnaan dari rancangan awal agar **100% sesuai dengan kode program** dan memenuhi komponen **Enkapsulasi** (atribut private `-` / protected `#` diakses via method getter/setter) serta **Pewarisan** (Superclass `BaseModel`, `User`, `TransaksiStok` dan Subclass `Admin`, `TransaksiPembelian`, `StokOpname`).
+> Diagram kelas penyempurnaan dari rancangan awal guna memenuhi komponen **Enkapsulasi** (atribut private `-` / protected `#` diakses via method getter/setter) serta **Pewarisan** (Superclass `BaseModel`, `User`, `TransaksiStok` dan Subclass `Admin`, `TransaksiPembelian`, `StokOpname`).
 
 ```mermaid
 classDiagram
