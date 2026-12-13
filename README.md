@@ -1,4 +1,4 @@
-# Rancangan Sistem & Panduan Demo UAS Praktikum PBO
+# Rancangan & Demo Sitem Manajemen Stok Gudang
 
 **Judul Aplikasi:** Sistem Manajemen Stok (Gudang, Pembelian/Kulaan, dan Stok Opname)  
 **Teknologi:** Python 3.11, PyQt5 (Qt Designer `.ui`), MySQL (`db_manajemen_stok`)  
@@ -10,7 +10,7 @@
 
 ---
 
-## 1. Diagram Kelas (Class Diagram) — Sesuai Kode Program
+## 1. Diagram Kelas (Class Diagram)
 
 > [!IMPORTANT]
 > Diagram kelas ini merupakan penyempurnaan dari rancangan awal agar **100% sesuai dengan kode program** dan memenuhi komponen **Enkapsulasi** (atribut private `-` / protected `#` diakses via method getter/setter) serta **Pewarisan** (Superclass `BaseModel`, `User`, `TransaksiStok` dan Subclass `Admin`, `TransaksiPembelian`, `StokOpname`).
@@ -235,7 +235,7 @@ classDiagram
 
 ---
 
-## 2. Entity Relationship Diagram (ERD) — Sesuai Database MySQL
+## 2. Entity Relationship Diagram (ERD)
 
 Database: `db_manajemen_stok` (file skema: [schema.sql](file:///e:/Data/Documents/MI%20Semester%203/PBO/UAS%20PBO/database/schema.sql))
 
@@ -302,7 +302,7 @@ erDiagram
 
 ---
 
-## 3. Diagram Use Case — Sesuai Fitur Aplikasi
+## 3. Diagram Use Case
 
 ```mermaid
 flowchart LR
@@ -336,32 +336,31 @@ flowchart LR
 
 ---
 
-## 4. Pemetaan Rubrik Penilaian UAS (Total 100 Poin)
+## 4. Pemetaan Rubrik Penilaian
 
-| No | Komponen Penilaian | Nilai | Bukti Implementasi di Aplikasi |
-|---:|---|---:|---|
-| 1 | Enkapsulasi: atribut & method terkait dibungkus dalam kelas (model), data diakses melalui method kelas | 10 | Seluruh model memakai atribut private (`__nama_barang`, `__stok`, `__password`, dll.) dan diakses melalui getter/setter (`get_*`, `set_*`) serta method bisnis |
-| 2 | Terdapat Super Class dan Sub Class (pewarisan) | 10 | `User` -> `Admin`; `TransaksiStok` -> `TransaksiPembelian` & `StokOpname`; serta `BaseModel` sebagai superclass dasar model |
-| 3 | Terdapat Class lain yang berelasi | 5 | `Kategori` <-> `Barang`; `Admin` <-> `TransaksiPembelian` <-> `DetailPembelian` <-> `Barang`; `Admin` <-> `StokOpname` <-> `Barang` |
-| 4 | Dapat insert data melalui GUI | 8 | Halaman **Kelola Kategori** (`Tambah`) |
-| 5 | Dapat update data melalui GUI | 8 | Halaman **Kelola Kategori** (`Ubah`) |
-| 6 | Dapat delete data melalui GUI | 8 | Halaman **Kelola Kategori** (`Hapus`) |
-| 7 | Dapat menampilkan data melalui tabel GUI | 8 | Halaman **Kelola Kategori** (`tbl_kategori`) |
-| 8 | Dapat insert data yang berelasi melalui GUI | 8 | Halaman **Kelola Data Barang** (relasi `Kategori`), **Pembelian** (relasi `Admin` & `Barang`), dan **Stok Opname** (relasi `Admin` & `Barang`) |
-| 9 | Dapat update data yang berelasi melalui GUI | 8 | Halaman **Kelola Data Barang** (`Ubah Barang`), **Pembelian** (`Ubah Header` & `Ubah Item`), **Stok Opname** (`Ubah Opname`) |
-| 10 | Dapat delete data yang berelasi melalui GUI | 8 | Halaman **Kelola Data Barang** (`Hapus Barang`), **Pembelian** (`Hapus Transaksi` & `Hapus Item`), **Stok Opname** (`Hapus Opname`) |
-| 11 | Dapat menampilkan data yang berelasi melalui tabel GUI | 8 | `tbl_barang` (JOIN kategori), `tbl_riwayat_pembelian` & `tbl_detail_pembelian` (JOIN admin & barang), `tbl_stok_opname` (JOIN barang & admin) |
-| 12 | Rancangan: class diagram sesuai dengan kode program | 4 | Bagian 1 dokumen ini |
-| 13 | Rancangan: diagram use case sesuai dengan fitur aplikasi | 3 | Bagian 3 dokumen ini |
-| 14 | Rancangan: ERD sesuai dengan database | 4 | Bagian 2 dokumen ini + `database/schema.sql` |
-| | **Total** | **100** | |
+| No | Komponen Penilaian | Bukti Implementasi di Aplikasi |
+|---:|---|---|
+| 1 | Enkapsulasi: atribut & method terkait dibungkus dalam kelas (model), data diakses melalui method kelas | Seluruh model memakai atribut private (`__nama_barang`, `__stok`, `__password`, dll.) dan diakses melalui getter/setter (`get_*`, `set_*`) serta method bisnis |
+| 2 | Terdapat Super Class dan Sub Class (pewarisan) | `User` -> `Admin`; `TransaksiStok` -> `TransaksiPembelian` & `StokOpname`; serta `BaseModel` sebagai superclass dasar model |
+| 3 | Terdapat Class lain yang berelasi | `Kategori` <-> `Barang`; `Admin` <-> `TransaksiPembelian` <-> `DetailPembelian` <-> `Barang`; `Admin` <-> `StokOpname` <-> `Barang` |
+| 4 | Dapat insert data melalui GUI | Halaman **Kelola Kategori** (`Tambah`) |
+| 5 | Dapat update data melalui GUI | Halaman **Kelola Kategori** (`Ubah`) |
+| 6 | Dapat delete data melalui GUI | Halaman **Kelola Kategori** (`Hapus`) |
+| 7 | Dapat menampilkan data melalui tabel GUI | Halaman **Kelola Kategori** (`tbl_kategori`) |
+| 8 | Dapat insert data yang berelasi melalui GUI | Halaman **Kelola Data Barang** (relasi `Kategori`), **Pembelian** (relasi `Admin` & `Barang`), dan **Stok Opname** (relasi `Admin` & `Barang`) |
+| 9 | Dapat update data yang berelasi melalui GUI | Halaman **Kelola Data Barang** (`Ubah Barang`), **Pembelian** (`Ubah Header` & `Ubah Item`), **Stok Opname** (`Ubah Opname`) |
+| 10 | Dapat delete data yang berelasi melalui GUI | Halaman **Kelola Data Barang** (`Hapus Barang`), **Pembelian** (`Hapus Transaksi` & `Hapus Item`), **Stok Opname** (`Hapus Opname`) |
+| 11 | Dapat menampilkan data yang berelasi melalui tabel GUI | `tbl_barang` (JOIN kategori), `tbl_riwayat_pembelian` & `tbl_detail_pembelian` (JOIN admin & barang), `tbl_stok_opname` (JOIN barang & admin) |
+| 12 | Rancangan: class diagram sesuai dengan kode program | Bagian 1 dokumen ini |
+| 13 | Rancangan: diagram use case sesuai dengan fitur aplikasi | Bagian 3 dokumen ini |
+| 14 | Rancangan: ERD sesuai dengan database | Bagian 2 dokumen ini + `database/schema.sql` |
 
 ---
 
-## 5. Panduan Demo Singkat (5 Menit)
+## 5. Demo Singkat
 
 1. **Login**: Masuk dengan `admin` / `admin123` (menunjukkan subclass `Admin` memanggil `login()` yang mewarisi `User`).
-2. **Tunjukkan Struktur & OOP**: Jelaskan folder `ui/`, `model/`, `controller/`, `main.py`, lalu tunjukkan Enkapsulasi (`__atribut` + getter/setter) dan Pewarisan (`User` -> `Admin`, `TransaksiStok` -> `TransaksiPembelian` & `StokOpname`).
+2. **Struktur & OOP**: Jelaskan folder `ui/`, `model/`, `controller/`, `main.py`, lalu tunjukkan Enkapsulasi (`__atribut` + getter/setter) dan Pewarisan (`User` -> `Admin`, `TransaksiStok` -> `TransaksiPembelian` & `StokOpname`).
 3. **Demo CRUD Tunggal (Kategori)**: Tambah, Ubah, Tampil tabel, Hapus 1 kategori uji coba.
 4. **Demo CRUD Berelasi (Data Barang)**: Tambah barang dengan memilih `Kategori` dari ComboBox -> tampil di tabel (JOIN nama kategori) -> Ubah -> Hapus barang uji coba.
 5. **Demo Pembelian / Kulaan**: Pilih barang, masukkan jumlah & harga beli -> `+ Tambah Item` -> `Simpan Transaksi` -> tunjukkan stok barang otomatis bertambah -> tunjukkan riwayat & detail transaksi (serta bisa ubah/hapus).
